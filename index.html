@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Мастер управления реальностью</title>
+  <style>
+    :root {
+      --bg-color: #f4f7f5;
+      --card-bg: #ffffff;
+      --text-main: #1f2d27;
+      --text-muted: #62736b;
+      --accent-green: #42a874;
+      --accent-orange: #ff8533;
+      --accent-ton: #0098ea;
+      --border-color: #dfe7e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ton-btn {
+      background: var(--accent-ton);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ton-btn.connected {
+      background: #e6f6fe;
+      color: #0077b8;
+      border: 1px solid #b3e3fc;
+    }
+
+    .header-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .happiness-badge {
+      font-size: 16px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 10px;
+      background: #eaf6ef;
+      color: var(--accent-green);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ebefed;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 32%;
+      background: var(--accent-green);
+      border-radius: 999px;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scene-card {
+      background: linear-gradient(180deg, #ebf5ef 0%, #ffffff 100%);
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 195px;
+      display: block;
+    }
+
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes legLeft {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes legRight {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    @keyframes groundMove {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -40; }
+    }
+
+    .character-group { animation: walkBob 0.7s infinite ease-in-out; }
+    .leg-l { transform-origin: 75px 135px; animation: legLeft 0.7s infinite ease-in-out; }
+    .leg-r { transform-origin: 75px 135px; animation: legRight 0.7s infinite ease-in-out; }
+    .ground-line { stroke-dasharray: 12 8; animation: groundMove 1s infinite linear; }
+
+    .control-card, .goals-card, .lessons-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .slider-label { font-size: 13.5px; font-weight: 700; }
+    .rod-value { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 8px;
+      background: #e2eae5;
+      outline: none;
+      margin: 10px 0 14px 0;
+      cursor: pointer;
+    }
+
+    .insight-box {
+      background: #f6faf8;
+      border-left: 4px solid var(--accent-green);
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      background: #eff4f1;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.active {
+      background: #fff1e6;
+      color: #d45d0e;
+      border-color: #ffc59e;
+      font-weight: 700;
+    }
+
+    .custom-goal-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .custom-goal-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .btn-small {
+      padding: 0 14px;
+      border-radius: 11px;
+      border: none;
+      background: var(--text-main);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lesson-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-ton);
+      background: #e8f6fe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .lesson-item {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      background: #fafcfb;
+    }
+
+    .lesson-item:last-child { margin-bottom: 0; }
+
+    .lesson-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lesson-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .lesson-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .buy-ton-btn {
+      background: var(--accent-ton);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .buy-ton-btn.opened {
+      background: #eaf6ef;
+      color: #2c8a5b;
+    }
+
+    .lesson-content {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .lesson-content.visible { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(20, 30, 25, 0.55);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .modal-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .modal-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 16px; }
+    .modal-actions { display: flex; gap: 10px; }
+
+    .modal-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-cancel { background: #eff3f1; color: var(--text-main); }
+    .modal-confirm { background: var(--accent-ton); color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <div class="brand-bar">
+    <div>
+      <div class="brand-title">Мастер управления реальностью</div>
+      <div class="brand-sub">Укороти удочку ожиданий и начни жить счастливо</div>
+    </div>
+    <button type="button" class="ton-btn" id="connectWalletBtn" onclick="toggleWallet()">Подключить TON</button>
+  </div>
+
+  <div class="header-card">
+    <div class="header-top">
+      <div class="app-title">Индикатор спокойствия в моменте</div>
+      <div class="happiness-badge" id="happinessValue">32%</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="happinessBar"></div>
+    </div>
+  </div>
+
+  <div class="scene-card">
+    <svg viewBox="0 0 380 190">
+      <circle cx="330" cy="36" r="20" fill="#ffe7b3" opacity="0.7" />
+      <line x1="15" y1="168" x2="365" y2="168" stroke="#cbd6d0" stroke-width="3" stroke-linecap="round" class="ground-line" />
+
+      <g class="character-group">
+        <line x1="75" y1="135" x2="65" y2="166" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" class="leg-l" />
+        <line x1="75" y1="135" x2="85" y2="166" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" class="leg-r" />
+        <line x1="75" y1="95" x2="75" y2="136" stroke="#2c3e35" stroke-width="5" stroke-linecap="round" />
+        <circle cx="75" cy="77" r="15" fill="#fff" stroke="#2c3e35" stroke-width="4" />
+        <circle cx="80" cy="74" r="2" fill="#2c3e35" />
+        <path id="mouthPath" d="M 75 85 Q 80 80 85 85" fill="none" stroke="#2c3e35" stroke-width="2.3" stroke-linecap="round" />
+        <path d="M 75 106 L 94 112" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" />
+
+        <path id="fishingRod" d="M 90 114 Q 180 75 274 92" fill="none" stroke="#8c6239" stroke-width="3.5" stroke-linecap="round" />
+        <line id="fishingLine" x1="274" y1="92" x2="274" y2="107" stroke="#8fa198" stroke-width="1.5" stroke-dasharray="3 2" />
+
+        <g id="carrotGroup" transform="translate(274, 107)">
+          <path d="M 0 0 C -5 -10, -10 -8, -4 -14 M 0 0 C 0 -12, 4 -12, 2 -16 M 0 0 C 6 -9, 10 -6, 6 -13" fill="none" stroke="#42a874" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M -8 0 Q 0 -3 8 0 L 2 26 Q 0 29 -2 26 Z" fill="#ff8533" />
+          <line x1="-4" y1="7" x2="1" y2="7" stroke="#e06819" stroke-width="1.5" stroke-linecap="round" />
+          <line x1="-1" y1="14" x2="3" y2="14" stroke="#e06819" stroke-width="1.5" stroke-linecap="round" />
+          <rect x="-54" y="33" width="108" height="20" rx="8" fill="#ffffff" stroke="#ffcca8" stroke-width="1.2" />
+          <text id="carrotText" x="0" y="46" font-size="9.5" font-weight="700" fill="#d45d0e" text-anchor="middle">Управление реальностью</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="control-card">
+    <div class="slider-header">
+      <span class="slider-label">Длина удочки (планка ожиданий)</span>
+      <span class="rod-value" id="rodStatusText">Завышена (80%)</span>
+    </div>
+    <input type="range" id="expectationSlider" min="0" max="100" value="80" oninput="updateScene()" onchange="updateScene()" />
+    <div class="insight-box" id="insightText">
+      Ты сам повесил «Управление реальностью» слишком далеко и запретил себе жить счастливо, пока не добежишь. Потяни ползунок влево — укороти удочку.
+    </div>
+  </div>
+
+  <div class="goals-card">
+    <div class="section-title">Что сейчас висит на твоей удочке?</div>
+    <div class="chips-wrap" id="chipsContainer">
+      <div class="chip active" onclick="selectGoal(this, 'Управление реальностью')">Мастер управления реальностью</div>
+      <div class="chip" onclick="selectGoal(this, 'Внутренняя тишина')">Внутренняя тишина</div>
+      <div class="chip" onclick="selectGoal(this, 'Свобода от тревоги')">Свобода от тревоги</div>
+      <div class="chip" onclick="selectGoal(this, 'Доход на лёгкости')">Доход на лёгкости</div>
+    </div>
+    <div class="custom-goal-row">
+      <input type="text" id="customGoalInput" maxlength="22" placeholder="Написать свою цель..." />
+      <button type="button" class="btn-small" onclick="addCustomGoal()">Повесить</button>
+    </div>
+  </div>
+
+  <div class="lessons-card">
+    <div class="section-title">
+      <span>Микро-уроки (каждый по 1 TON)</span>
+      <span class="lesson-counter" id="lessonCounter">Открыто: 0 из 5</span>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-top">
+        <div>
+          <div class="lesson-name">1. Ловушка отложенной жизни</div>
+          <div class="lesson-desc">Как перестать связывать счастье с будущей датой</div>
+        </div>
+        <button type="button" class="buy-ton-btn" id="btn-lesson-1" onclick="handleLessonClick(1)">1 TON</button>
+      </div>
+      <div class="lesson-content" id="content-lesson-1">
+        <strong>Практика:</strong> Выпиши 3 фразы вида «Я начну жить спокойно, когда...». Замени «когда» на «прямо сейчас, пока я иду к...». Мозг мгновенно снимет режим аварийного ожидания.
+      </div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-top">
+        <div>
+          <div class="lesson-name">2. Мастер управления реальностью</div>
+          <div class="lesson-desc">Почему завышенные ожидания блокируют результат</div>
+        </div>
+        <button type="button" class="buy-ton-btn" id="btn-lesson-2" onclick="handleLessonClick(2)">1 TON</button>
+      </div>
+      <div class="lesson-content" id="content-lesson-2">
+        <strong>Практика:</strong> Переведи любую большую цель из формата «жёсткое требование» в формат «интересный эксперимент на 14 дней». Снижение важности убирает страх ошибки и ускоряет действия.
+      </div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-top">
+        <div>
+          <div class="lesson-name">3. Стоп-кран для фоновой тревоги</div>
+          <div class="lesson-desc">Техника возврата из мыслей о будущем в тело</div>
+        </div>
+        <button type="button" class="buy-ton-btn" id="btn-lesson-3" onclick="handleLessonClick(3)">1 TON</button>
+      </div>
+      <div class="lesson-content" id="content-lesson-3">
+        <strong>Практика:</strong> Когда ловишь напряжение в плечах или челюсти — сделай один медленный выдох вдвое длиннее вдоха и мысленно укороти свою удочку до расстояния вытянутой руки.
+      </div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-top">
+        <div>
+          <div class="lesson-name">4. Как есть морковку на ходу</div>
+          <div class="lesson-desc">Настройка дофамина от ежедневных шагов</div>
+        </div>
+        <button type="button" class="buy-ton-btn" id="btn-lesson-4" onclick="handleLessonClick(4)">1 TON</button>
+      </div>
+      <div class="lesson-content" id="content-lesson-4">
+        <strong>Практика:</strong> Каждый вечер фиксируй 1 маленькое действие, которое ты сделал сегодня без насилия над собой. Это переучивает нервную систему получать радость от пути, а не только от финиша.
+      </div>
+    </div>
+
+    <div class="lesson-item">
+      <div class="lesson-top">
+        <div>
+          <div class="lesson-name">5. Свобода от чужих планок</div>
+          <div class="lesson-desc">Аудит целей: где твоё желание, а где навязанное</div>
+        </div>
+        <button type="button" class="buy-ton-btn" id="btn-lesson-5" onclick="handleLessonClick(5)">1 TON</button>
+      </div>
+      <div class="lesson-content" id="content-lesson-5">
+        <strong>Практика:</strong> Спроси себя: «Если бы об этом достижении никто никогда не узнал и я не смог бы рассказать о нём в соцсетях — я бы всё равно этого хотел?» Всё лишнее отпадёт само.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="payModal">
+  <div class="modal-card">
+    <div class="modal-title" id="modalTitle">Открыть микро-урок</div>
+    <div class="modal-text" id="modalText">Стоимость доступа: 1 TON.</div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn modal-cancel" onclick="closeModal()">Отмена</button>
+      <button type="button" class="modal-btn modal-confirm" onclick="confirmPayment()">Оплатить 1 TON</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var currentGoal = "Управление реальностью";
+  var walletConnected = false;
+  var pendingLessonId = null;
+  var openedLessons = {};
+
+  function updateScene() {
+    var slider = document.getElementById("expectationSlider");
+    var val = parseInt(slider.value, 10);
+    var happiness = Math.round(98 - (val * 0.83));
+
+    var happinessValue = document.getElementById("happinessValue");
+    var happinessBar = document.getElementById("happinessBar");
+    var rodStatusText = document.getElementById("rodStatusText");
+    var insightText = document.getElementById("insightText");
+
+    happinessValue.innerHTML = happiness + "%";
+    happinessBar.style.width = happiness + "%";
+
+    if (happiness >= 70) {
+      happinessBar.style.backgroundColor = "#42a874";
+      happinessValue.style.backgroundColor = "#eaf6ef";
+      happinessValue.style.color = "#2c8a5b";
+      insightText.style.borderLeftColor = "#42a874";
+    } else if (happiness >= 40) {
+      happinessBar.style.backgroundColor = "#e6a23c";
+      happinessValue.style.backgroundColor = "#fdf6ec";
+      happinessValue.style.color = "#b87414";
+      insightText.style.borderLeftColor = "#e6a23c";
+    } else {
+      happinessBar.style.backgroundColor = "#ff8533";
+      happinessValue.style.backgroundColor = "#fff1e6";
+      happinessValue.style.color = "#d45d0e";
+      insightText.style.borderLeftColor = "#ff8533";
+    }
+
+    var endX = 112 + (val / 100) * 203;
+    var endY = 82 + (val / 100) * 13;
+    var ctrlX = 90 + (endX - 90) * 0.5;
+    var ctrlY = 62 - (val / 100) * 10;
+    var lineLen = 4 + (val / 100) * 14;
+
+    var fishingRod = document.getElementById("fishingRod");
+    var fishingLine = document.getElementById("fishingLine");
+    var carrotGroup = document.getElementById("carrotGroup");
+    var mouthPath = document.getElementById("mouthPath");
+
+    fishingRod.setAttribute("d", "M 90 114 Q " + ctrlX + " " + ctrlY + " " + endX + " " + endY);
+    fishingLine.setAttribute("x1", endX);
+    fishingLine.setAttribute("y1", endY);
+    fishingLine.setAttribute("x2", endX);
+    fishingLine.setAttribute("y2", endY + lineLen);
+    carrotGroup.setAttribute("transform", "translate(" + endX + ", " + (endY + lineLen) + ")");
+
+    if (val <= 25) {
+      mouthPath.setAttribute("d", "M 75 81 Q 80 87 85 81");
+      rodStatusText.innerHTML = "Морковка в руках!";
+      insightText.innerHTML = "<strong>Отлично!</strong> Ты укоротил удочку. Цель «" + currentGoal + "» никуда не делась — ты продолжаешь путь, но уже сейчас живёшь счастливо.";
+    } else if (val <= 60) {
+      mouthPath.setAttribute("d", "M 75 83 L 85 83");
+      rodStatusText.innerHTML = "Умеренно (" + val + "%)";
+      insightText.innerHTML = "Уже легче дышать. Ты снизил давление по цели «" + currentGoal + "». Подтяни ещё ближе, чтобы разрешить себе радоваться прямо сейчас.";
+    } else {
+      mouthPath.setAttribute("d", "M 75 85 Q 80 80 85 85");
+      rodStatusText.innerHTML = "Завышена (" + val + "%)";
+      insightText.innerHTML = "Ты сам повесил «" + currentGoal + "» слишком далеко и запретил себе жить счастливо, пока не добежишь. Потяни ползунок влево — укороти удочку.";
+    }
+  }
+
+  function selectGoal(element, goalText) {
+    var chips = document.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.remove("active");
+    }
+    element.classList.add("active");
+    currentGoal = goalText;
+    document.getElementById("carrotText").textContent = currentGoal;
+    updateScene();
+  }
+
+  function addCustomGoal() {
+    var input = document.getElementById("customGoalInput");
+    var text = input.value.trim();
+    if (!text) return;
+
+    var chips = document.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.remove("active");
+    }
+
+    var container = document.getElementById("chipsContainer");
+    var newChip = document.createElement("div");
+    newChip.className = "chip active";
+    newChip.innerHTML = text;
+    newChip.onclick = function() {
+      selectGoal(newChip, text);
+    };
+    container.appendChild(newChip);
+
+    currentGoal = text;
+    document.getElementById("carrotText").textContent = currentGoal;
+    input.value = "";
+    updateScene();
+  }
+
+  function toggleWallet() {
+    var btn = document.getElementById("connectWalletBtn");
+    walletConnected = !walletConnected;
+    if (walletConnected) {
+      btn.innerHTML = "UQ...Demo ✓";
+      btn.classList.add("connected");
+    } else {
+      btn.innerHTML = "Подключить TON";
+      btn.classList.remove("connected");
+    }
+  }
+
+  function handleLessonClick(id) {
+    if (openedLessons[id]) {
+      var content = document.getElementById("content-lesson-" + id);
+      content.classList.toggle("visible");
+      return;
+    }
+    pendingLessonId = id;
+    document.getElementById("modalTitle").innerHTML = "Микро-урок №" + id;
+    document.getElementById("modalText").innerHTML = "Перевод 1 TON откроет доступ к практике навсегда. Нажмите кнопку ниже для подтверждения.";
+    document.getElementById("payModal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("payModal").classList.remove("open");
+    pendingLessonId = null;
+  }
+
+  function confirmPayment() {
+    if (!pendingLessonId) return;
+    var id = pendingLessonId;
+    openedLessons[id] = true;
+
+    var btn = document.getElementById("btn-lesson-" + id);
+    btn.innerHTML = "Открыто ✓";
+    btn.classList.add("opened");
+
+    var content = document.getElementById("content-lesson-" + id);
+    content.classList.add("visible");
+
+    var count = Object.keys(openedLessons).length;
+    document.getElementById("lessonCounter").innerHTML = "Открыто: " + count + " из 5";
+
+    closeModal();
+  }
+
+  updateScene();
+</script>
+
+</body>
+</html>
