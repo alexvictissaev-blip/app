@@ -3,685 +3,777 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Мастер управления реальностью</title>
+  <title>Компас спокойствия</title>
   <style>
     :root {
-      --bg-color: #f4f7f5;
-      --card-bg: #ffffff;
-      --text-main: #1f2d27;
-      --text-muted: #62736b;
-      --accent-green: #42a874;
-      --accent-orange: #ff8533;
-      --accent-ton: #0098ea;
-      --border-color: #dfe7e2;
+      --bg: #f5f7f5;
+      --card: #ffffff;
+      --ink: #1e2b24;
+      --muted: #66756d;
+      --green: #2ea86b;
+      --red: #e84855;
+      --orange: #ff7b00;
+      --soft-green: #e7f6ee;
+      --soft-orange: #fff3e6;
+      --line: #e1e8e4;
+      --star: #f59e0b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--ink);
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      padding: 16px;
+      padding: 14px 14px 36px 14px;
     }
 
-    .app-container {
+    .wrap {
       width: 100%;
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .brand-bar {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      background: var(--card-bg);
-      padding: 14px 16px;
-      border-radius: 18px;
-      border: 1px solid var(--border-color);
     }
 
-    .brand-title {
+    .top-bar h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .top-bar p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill-badge {
+      background: var(--soft-orange);
+      color: #c25900;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #ffd8b3;
+    }
+
+    .box {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 16px rgba(30, 43, 36, 0.04);
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .badge {
       font-size: 16px;
       font-weight: 800;
-      line-height: 1.2;
-      color: var(--text-main);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .ton-btn {
-      background: var(--accent-ton);
-      color: #fff;
-      border: none;
-      padding: 9px 12px;
+      padding: 4px 11px;
       border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
+      background: var(--soft-orange);
+      color: var(--orange);
+      transition: all 0.25s ease;
     }
 
-    .ton-btn.connected {
-      background: #e6f6fe;
-      color: #0077b8;
-      border: 1px solid #b3e3fc;
-    }
-
-    .header-card {
-      background: var(--card-bg);
-      border-radius: 18px;
-      padding: 14px 18px;
-      border: 1px solid var(--border-color);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .app-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .happiness-badge {
-      font-size: 16px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 10px;
-      background: #eaf6ef;
-      color: var(--accent-green);
-    }
-
-    .progress-track {
+    .track {
       width: 100%;
       height: 10px;
-      background: #ebefed;
+      background: #edf1ef;
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .progress-fill {
+    .fill {
       height: 100%;
-      width: 32%;
-      background: var(--accent-green);
+      width: 18%;
+      background: linear-gradient(90deg, #ff9900, #ff6a00);
       border-radius: 999px;
-      transition: width 0.2s ease, background-color 0.2s ease;
+      transition: width 0.2s ease;
     }
 
-    .scene-card {
-      background: linear-gradient(180deg, #ebf5ef 0%, #ffffff 100%);
-      border-radius: 22px;
+    .stage {
+      background: radial-gradient(circle at center, #ffffff 0%, #f1f6f3 100%);
+      border-radius: 24px;
       padding: 10px;
-      border: 1px solid var(--border-color);
-      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .stage-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
     }
 
     svg {
       width: 100%;
-      height: 195px;
+      height: 230px;
       display: block;
+      cursor: grab;
     }
 
-    @keyframes walkBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+    svg:active {
+      cursor: grabbing;
     }
 
-    @keyframes legLeft {
-      0%, 100% { transform: rotate(-18deg); }
-      50% { transform: rotate(18deg); }
-    }
-
-    @keyframes legRight {
-      0%, 100% { transform: rotate(18deg); }
-      50% { transform: rotate(-18deg); }
-    }
-
-    @keyframes groundMove {
-      0% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: -40; }
-    }
-
-    .character-group { animation: walkBob 0.7s infinite ease-in-out; }
-    .leg-l { transform-origin: 75px 135px; animation: legLeft 0.7s infinite ease-in-out; }
-    .leg-r { transform-origin: 75px 135px; animation: legRight 0.7s infinite ease-in-out; }
-    .ground-line { stroke-dasharray: 12 8; animation: groundMove 1s infinite linear; }
-
-    .control-card, .goals-card, .lessons-card {
-      background: var(--card-bg);
-      border-radius: 20px;
-      padding: 16px 18px;
-      border: 1px solid var(--border-color);
-    }
-
-    .slider-header {
+    .legend {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: flex;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 5px;
     }
 
-    .slider-label { font-size: 13.5px; font-weight: 700; }
-    .rod-value { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
-
-    input[type="range"] {
-      width: 100%;
-      height: 8px;
-      border-radius: 8px;
-      background: #e2eae5;
-      outline: none;
-      margin: 10px 0 14px 0;
-      cursor: pointer;
-    }
-
-    .insight-box {
-      background: #f6faf8;
-      border-left: 4px solid var(--accent-green);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.45;
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
     }
 
     .section-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .chips-wrap {
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
       margin-bottom: 10px;
     }
 
-    .chip {
-      padding: 7px 12px;
+    .tag {
+      padding: 7px 11px;
       border-radius: 999px;
-      font-size: 12.5px;
-      background: #eff4f1;
-      color: var(--text-main);
-      border: 1px solid transparent;
+      font-size: 12px;
+      background: #f2f5f3;
+      color: var(--ink);
       cursor: pointer;
-      user-select: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
 
-    .chip.active {
-      background: #fff1e6;
-      color: #d45d0e;
-      border-color: #ffc59e;
-      font-weight: 700;
+    .tag.on {
+      background: #ffecee;
+      color: #c82333;
+      border-color: #f8b4bc;
+      font-weight: 600;
     }
 
-    .custom-goal-row {
+    .add-row {
       display: flex;
       gap: 8px;
     }
 
-    .custom-goal-row input {
+    .add-row input {
       flex: 1;
       padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      border: 1px solid var(--line);
       font-size: 13px;
       outline: none;
     }
 
-    .btn-small {
+    .btn-dark {
       padding: 0 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       border: none;
-      background: var(--text-main);
+      background: var(--ink);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .lesson-counter {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent-ton);
-      background: #e8f6fe;
-      padding: 3px 9px;
-      border-radius: 999px;
+    .roadmap-box {
+      border-left: 4px solid var(--orange);
     }
 
-    .lesson-item {
-      border: 1px solid var(--border-color);
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 9px;
       background: #fafcfb;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .lesson-item:last-child { margin-bottom: 0; }
+    .step-item.done {
+      background: var(--soft-green);
+      border-color: #bfe6d1;
+    }
 
-    .lesson-top {
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .step-item.done .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .step-text h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .step-text p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .lesson-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8faf9;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
     }
 
-    .lesson-name {
-      font-size: 13.5px;
+    .lesson-card h4 {
+      font-size: 13px;
       font-weight: 700;
+      margin-bottom: 3px;
     }
 
-    .lesson-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .lesson-card p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
     }
 
-    .buy-ton-btn {
-      background: var(--accent-ton);
-      color: #fff;
+    .btn-star {
+      padding: 8px 12px;
+      border-radius: 12px;
       border: none;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
     }
 
-    .buy-ton-btn.opened {
-      background: #eaf6ef;
-      color: #2c8a5b;
+    .btn-star.open {
+      background: var(--soft-green);
+      color: #1f7a4c;
+      box-shadow: none;
     }
 
-    .lesson-content {
+    .reader {
       display: none;
       margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-color);
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff9f2;
+      border: 1px solid #ffd8b3;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    .lesson-content.visible { display: block; }
+    .reader h3 {
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      color: #b85000;
+    }
 
-    .modal-overlay {
-      display: none;
+    .reader p {
+      margin-bottom: 8px;
+    }
+
+    .toast {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(20, 30, 25, 0.55);
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-card {
-      background: #fff;
-      border-radius: 22px;
-      padding: 20px;
-      width: 100%;
-      max-width: 360px;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e2b24;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 99;
+      max-width: 90%;
       text-align: center;
     }
 
-    .modal-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
-    .modal-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; margin-bottom: 16px; }
-    .modal-actions { display: flex; gap: 10px; }
-
-    .modal-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 12px;
-      border: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
-
-    .modal-cancel { background: #eff3f1; color: var(--text-main); }
-    .modal-confirm { background: var(--accent-ton); color: #fff; }
   </style>
 </head>
 <body>
 
-<div class="app-container">
-
-  <div class="brand-bar">
+<div class="wrap">
+  <div class="top-bar">
     <div>
-      <div class="brand-title">Мастер управления реальностью</div>
-      <div class="brand-sub">Укороти удочку ожиданий и начни жить счастливо</div>
+      <h1>Карта счастья</h1>
+      <p>Нейробиология × Стоицизм</p>
     </div>
-    <button type="button" class="ton-btn" id="connectWalletBtn" onclick="toggleWallet()">Подключить TON</button>
+    <div class="pill-badge" id="userBadge">Практика дня</div>
   </div>
 
-  <div class="header-card">
-    <div class="header-top">
-      <div class="app-title">Индикатор спокойствия в моменте</div>
-      <div class="happiness-badge" id="happinessValue">32%</div>
+  <div class="box">
+    <div class="meter-head">
+      <span>Совпадение с реальностью</span>
+      <span class="badge" id="scoreVal">18%</span>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="happinessBar"></div>
-    </div>
+    <div class="track"><div class="fill" id="scoreBar"></div></div>
   </div>
 
-  <div class="scene-card">
-    <svg viewBox="0 0 380 190">
-      <circle cx="330" cy="36" r="20" fill="#ffe7b3" opacity="0.7" />
-      <line x1="15" y1="168" x2="365" y2="168" stroke="#cbd6d0" stroke-width="3" stroke-linecap="round" class="ground-line" />
+  <div class="stage">
+    <div class="stage-hint">Потяни красный круг пальцем на зелёный</div>
+    <svg id="vennSvg" viewBox="0 0 360 230">
+      <defs>
+        <clipPath id="greenClip">
+          <circle id="clipGreenCircle" cx="135" cy="115" r="74" />
+        </clipPath>
+        <linearGradient id="juicyOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffaa00" />
+          <stop offset="50%" stop-color="#ff7b00" />
+          <stop offset="100%" stop-color="#ff5500" />
+        </linearGradient>
+      </defs>
 
-      <g class="character-group">
-        <line x1="75" y1="135" x2="65" y2="166" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" class="leg-l" />
-        <line x1="75" y1="135" x2="85" y2="166" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" class="leg-r" />
-        <line x1="75" y1="95" x2="75" y2="136" stroke="#2c3e35" stroke-width="5" stroke-linecap="round" />
-        <circle cx="75" cy="77" r="15" fill="#fff" stroke="#2c3e35" stroke-width="4" />
-        <circle cx="80" cy="74" r="2" fill="#2c3e35" />
-        <path id="mouthPath" d="M 75 85 Q 80 80 85 85" fill="none" stroke="#2c3e35" stroke-width="2.3" stroke-linecap="round" />
-        <path d="M 75 106 L 94 112" stroke="#2c3e35" stroke-width="4.5" stroke-linecap="round" />
+      <!-- Зелёный круг: Стоическое счастье -->
+      <circle id="greenCircle" cx="135" cy="115" r="74" fill="#2ea86b" fill-opacity="0.88" />
+      <text x="112" y="111" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">СТОИЧЕСКОЕ</text>
+      <text x="112" y="125" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">СЧАСТЬЕ</text>
 
-        <path id="fishingRod" d="M 90 114 Q 180 75 274 92" fill="none" stroke="#8c6239" stroke-width="3.5" stroke-linecap="round" />
-        <line id="fishingLine" x1="274" y1="92" x2="274" y2="107" stroke="#8fa198" stroke-width="1.5" stroke-dasharray="3 2" />
+      <!-- Красный круг: Представления и ожидания -->
+      <circle id="redCircle" cx="235" cy="115" r="74" fill="#e84855" fill-opacity="0.85" />
+      <text id="redLabel1" x="255" y="111" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">ОЖИДАНИЯ</text>
+      <text id="redLabel2" x="255" y="125" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">И ИЛЛЮЗИИ</text>
 
-        <g id="carrotGroup" transform="translate(274, 107)">
-          <path d="M 0 0 C -5 -10, -10 -8, -4 -14 M 0 0 C 0 -12, 4 -12, 2 -16 M 0 0 C 6 -9, 10 -6, 6 -13" fill="none" stroke="#42a874" stroke-width="2.5" stroke-linecap="round" />
-          <path d="M -8 0 Q 0 -3 8 0 L 2 26 Q 0 29 -2 26 Z" fill="#ff8533" />
-          <line x1="-4" y1="7" x2="1" y2="7" stroke="#e06819" stroke-width="1.5" stroke-linecap="round" />
-          <line x1="-1" y1="14" x2="3" y2="14" stroke="#e06819" stroke-width="1.5" stroke-linecap="round" />
-          <rect x="-54" y="33" width="108" height="20" rx="8" fill="#ffffff" stroke="#ffcca8" stroke-width="1.2" />
-          <text id="carrotText" x="0" y="46" font-size="9.5" font-weight="700" fill="#d45d0e" text-anchor="middle">Управление реальностью</text>
-        </g>
-      </g>
+      <!-- Сочный оранжевый сектор пересечения -->
+      <circle id="orangeOverlap" cx="235" cy="115" r="74" fill="url(#juicyOrange)" clip-path="url(#greenClip)" />
     </svg>
-  </div>
-
-  <div class="control-card">
-    <div class="slider-header">
-      <span class="slider-label">Длина удочки (планка ожиданий)</span>
-      <span class="rod-value" id="rodStatusText">Завышена (80%)</span>
-    </div>
-    <input type="range" id="expectationSlider" min="0" max="100" value="80" oninput="updateScene()" onchange="updateScene()" />
-    <div class="insight-box" id="insightText">
-      Ты сам повесил «Управление реальностью» слишком далеко и запретил себе жить счастливо, пока не добежишь. Потяни ползунок влево — укороти удочку.
+    <div class="legend">
+      <span><i class="dot" style="background:#2ea86b"></i>Зона контроля</span>
+      <span><i class="dot" style="background:#ff7b00"></i>Точка покоя</span>
+      <span><i class="dot" style="background:#e84855"></i>Тревога ума</span>
     </div>
   </div>
 
-  <div class="goals-card">
-    <div class="section-title">Что сейчас висит на твоей удочке?</div>
-    <div class="chips-wrap" id="chipsContainer">
-      <div class="chip active" onclick="selectGoal(this, 'Управление реальностью')">Мастер управления реальностью</div>
-      <div class="chip" onclick="selectGoal(this, 'Внутренняя тишина')">Внутренняя тишина</div>
-      <div class="chip" onclick="selectGoal(this, 'Свобода от тревоги')">Свобода от тревоги</div>
-      <div class="chip" onclick="selectGoal(this, 'Доход на лёгкости')">Доход на лёгкости</div>
+  <div class="box">
+    <div class="section-title">1. Что оттягивает красный круг?</div>
+    <div class="section-sub">Отметь свои ожидания или впиши своё — они смещают фокус в тревогу.</div>
+    <div class="tags" id="tagList">
+      <div class="tag on" data-key="control" onclick="toggleTag(this)">Хочу контролировать всё</div>
+      <div class="tag on" data-key="approval" onclick="toggleTag(this)">Завишу от оценки других</div>
+      <div class="tag" data-key="fast" onclick="toggleTag(this)">Результат нужен сразу</div>
+      <div class="tag" data-key="perfect" onclick="toggleTag(this)">Боюсь совершить ошибку</div>
     </div>
-    <div class="custom-goal-row">
-      <input type="text" id="customGoalInput" maxlength="22" placeholder="Написать свою цель..." />
-      <button type="button" class="btn-small" onclick="addCustomGoal()">Повесить</button>
+    <div class="add-row">
+      <input type="text" id="customInput" placeholder="Впиши своё ожидание..." maxlength="40" />
+      <button class="btn-dark" onclick="addCustomTag()">Добавить</button>
     </div>
   </div>
 
-  <div class="lessons-card">
+  <div class="box roadmap-box">
     <div class="section-title">
-      <span>Микро-уроки (каждый по 1 TON)</span>
-      <span class="lesson-counter" id="lessonCounter">Открыто: 0 из 5</span>
+      <span>2. Дорожная карта сдвига</span>
+      <span style="font-size:11.5px; color:var(--orange); font-weight:700;" id="roadmapStatus">План действий</span>
     </div>
-
-    <div class="lesson-item">
-      <div class="lesson-top">
-        <div>
-          <div class="lesson-name">1. Ловушка отложенной жизни</div>
-          <div class="lesson-desc">Как перестать связывать счастье с будущей датой</div>
-        </div>
-        <button type="button" class="buy-ton-btn" id="btn-lesson-1" onclick="handleLessonClick(1)">1 TON</button>
-      </div>
-      <div class="lesson-content" id="content-lesson-1">
-        <strong>Практика:</strong> Выпиши 3 фразы вида «Я начну жить спокойно, когда...». Замени «когда» на «прямо сейчас, пока я иду к...». Мозг мгновенно снимет режим аварийного ожидания.
-      </div>
+    <div class="section-sub" id="roadmapIntro">
+      Совмести круги пальцем, а затем выполни шаги ниже, чтобы закрепить этот сдвиг в мозге.
     </div>
-
-    <div class="lesson-item">
-      <div class="lesson-top">
-        <div>
-          <div class="lesson-name">2. Мастер управления реальностью</div>
-          <div class="lesson-desc">Почему завышенные ожидания блокируют результат</div>
-        </div>
-        <button type="button" class="buy-ton-btn" id="btn-lesson-2" onclick="handleLessonClick(2)">1 TON</button>
-      </div>
-      <div class="lesson-content" id="content-lesson-2">
-        <strong>Практика:</strong> Переведи любую большую цель из формата «жёсткое требование» в формат «интересный эксперимент на 14 дней». Снижение важности убирает страх ошибки и ускоряет действия.
-      </div>
-    </div>
-
-    <div class="lesson-item">
-      <div class="lesson-top">
-        <div>
-          <div class="lesson-name">3. Стоп-кран для фоновой тревоги</div>
-          <div class="lesson-desc">Техника возврата из мыслей о будущем в тело</div>
-        </div>
-        <button type="button" class="buy-ton-btn" id="btn-lesson-3" onclick="handleLessonClick(3)">1 TON</button>
-      </div>
-      <div class="lesson-content" id="content-lesson-3">
-        <strong>Практика:</strong> Когда ловишь напряжение в плечах или челюсти — сделай один медленный выдох вдвое длиннее вдоха и мысленно укороти свою удочку до расстояния вытянутой руки.
-      </div>
-    </div>
-
-    <div class="lesson-item">
-      <div class="lesson-top">
-        <div>
-          <div class="lesson-name">4. Как есть морковку на ходу</div>
-          <div class="lesson-desc">Настройка дофамина от ежедневных шагов</div>
-        </div>
-        <button type="button" class="buy-ton-btn" id="btn-lesson-4" onclick="handleLessonClick(4)">1 TON</button>
-      </div>
-      <div class="lesson-content" id="content-lesson-4">
-        <strong>Практика:</strong> Каждый вечер фиксируй 1 маленькое действие, которое ты сделал сегодня без насилия над собой. Это переучивает нервную систему получать радость от пути, а не только от финиша.
-      </div>
-    </div>
-
-    <div class="lesson-item">
-      <div class="lesson-top">
-        <div>
-          <div class="lesson-name">5. Свобода от чужих планок</div>
-          <div class="lesson-desc">Аудит целей: где твоё желание, а где навязанное</div>
-        </div>
-        <button type="button" class="buy-ton-btn" id="btn-lesson-5" onclick="handleLessonClick(5)">1 TON</button>
-      </div>
-      <div class="lesson-content" id="content-lesson-5">
-        <strong>Практика:</strong> Спроси себя: «Если бы об этом достижении никто никогда не узнал и я не смог бы рассказать о нём в соцсетях — я бы всё равно этого хотел?» Всё лишнее отпадёт само.
-      </div>
-    </div>
+    <div id="roadmapSteps"></div>
   </div>
 
-</div>
+  <div class="box">
+    <div class="section-title">3. База знаний и практика</div>
+    <div class="section-sub">Теория бесплатна. Глубокие разборы открываются за Telegram Stars.</div>
 
-<div class="modal-overlay" id="payModal">
-  <div class="modal-card">
-    <div class="modal-title" id="modalTitle">Открыть микро-урок</div>
-    <div class="modal-text" id="modalText">Стоимость доступа: 1 TON.</div>
-    <div class="modal-actions">
-      <button type="button" class="modal-btn modal-cancel" onclick="closeModal()">Отмена</button>
-      <button type="button" class="modal-btn modal-confirm" onclick="confirmPayment()">Оплатить 1 TON</button>
+    <div class="lesson-card">
+      <div>
+        <h4>Урок 1. Теория двух кругов</h4>
+        <p>Почему мозг путает желаемое с реальностью и откуда берётся кортизол.</p>
+      </div>
+      <button class="btn-star open" onclick="openLesson('free')">Читать</button>
     </div>
+
+    <div class="lesson-card">
+      <div>
+        <h4>Урок 2. Нейробиология спокойствия</h4>
+        <p>Как переключить активность с миндалевидного тела на префронтальную кору.</p>
+      </div>
+      <button class="btn-star" id="btn-neuro" onclick="buyLesson('neuro', 50)">50 ★</button>
+    </div>
+
+    <div class="lesson-card">
+      <div>
+        <h4>Урок 3. Стоическая дихотомия</h4>
+        <p>Практика разделения событий по Эпиктету для защиты от выгорания.</p>
+      </div>
+      <button class="btn-star" id="btn-stoic" onclick="buyLesson('stoic', 75)">75 ★</button>
+    </div>
+
+    <div class="lesson-card">
+      <div>
+        <h4>Урок 4. Вечерний анализ дня</h4>
+        <p>Алгоритм Сенеки для здорового дофамина и крепкого сна.</p>
+      </div>
+      <button class="btn-star" id="btn-audit" onclick="buyLesson('audit', 100)">100 ★</button>
+    </div>
+
+    <div class="reader" id="lessonReader"></div>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-  var currentGoal = "Управление реальностью";
-  var walletConnected = false;
-  var pendingLessonId = null;
-  var openedLessons = {};
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      document.getElementById('userBadge').textContent = tg.initDataUnsafe.user.first_name || 'Практика дня';
+    }
+  }
 
-  function updateScene() {
-    var slider = document.getElementById("expectationSlider");
-    var val = parseInt(slider.value, 10);
-    var happiness = Math.round(98 - (val * 0.83));
+  const greenX = 135;
+  const greenY = 115;
+  const radius = 74;
 
-    var happinessValue = document.getElementById("happinessValue");
-    var happinessBar = document.getElementById("happinessBar");
-    var rodStatusText = document.getElementById("rodStatusText");
-    var insightText = document.getElementById("insightText");
+  let redX = 235;
+  let redY = 115;
+  let isDragging = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+  let lastHapticBucket = -1;
 
-    happinessValue.innerHTML = happiness + "%";
-    happinessBar.style.width = happiness + "%";
+  const svg = document.getElementById('vennSvg');
+  const redCircle = document.getElementById('redCircle');
+  const orangeOverlap = document.getElementById('orangeOverlap');
+  const redLabel1 = document.getElementById('redLabel1');
+  const redLabel2 = document.getElementById('redLabel2');
 
-    if (happiness >= 70) {
-      happinessBar.style.backgroundColor = "#42a874";
-      happinessValue.style.backgroundColor = "#eaf6ef";
-      happinessValue.style.color = "#2c8a5b";
-      insightText.style.borderLeftColor = "#42a874";
-    } else if (happiness >= 40) {
-      happinessBar.style.backgroundColor = "#e6a23c";
-      happinessValue.style.backgroundColor = "#fdf6ec";
-      happinessValue.style.color = "#b87414";
-      insightText.style.borderLeftColor = "#e6a23c";
+  const adviceMap = {
+    control: {
+      title: 'Раздели зону контроля (Эпиктет)',
+      desc: 'Выпиши 1 задачу дня и раздели её: что зависит от твоих действий, а что — от внешних обстоятельств. Отпусти вторую колонку.'
+    },
+    approval: {
+      title: 'Сними зависимость от оценки',
+      desc: 'Миндалевидное тело воспринимает критику как угрозу выживанию. Напомни себе: чужая реакция — это их нейронные связи, а не твоя ценность.'
+    },
+    fast: {
+      title: 'Переключи дофамин на процесс',
+      desc: 'Ожидание мгновенного итога истощает дофамин. Поставь таймер на 15 минут и оценивай себя только по факту приложенных усилий.'
+    },
+    perfect: {
+      title: 'Разреши себе ошибку (Amor Fati)',
+      desc: 'Ошибка — это сигнал для нейропластичности, а не провал. Спроси себя: «Чему этот сбой учит меня прямо сейчас?»'
+    }
+  };
+
+  const lessonsData = {
+    free: {
+      title: 'Урок 1. Теория двух кругов (Бесплатно)',
+      body: `<p><b>Зелёный круг</b> — это стоическая эвдемония: состояние, когда твоё спокойствие опирается только на твои поступки, характер и реакцию. В мозге за это отвечает префронтальная кора.</p>
+             <p><b>Красный круг</b> — это карта твоих ожиданий: «мир должен быть удобным», «люди должны ценить меня», «всё должно идти по плану». Когда реальность расходится с красным кругом, миндалевидное тело выбрасывает кортизол.</p>
+             <p><b>Оранжевый сектор</b> рождается там, где твои желания совпадают с зоной твоего реального влияния. Задача практики — осознанно сдвигать красный круг на зелёный.</p>`
+    },
+    neuro: {
+      title: 'Урок 2. Нейробиология спокойствия',
+      body: `<p><b>1. Маркировка эмоций (Affect Labeling):</b> когда вы называете тревогу словами («я сейчас испытываю страх неопределённости»), активность миндалевидного тела снижается, а префронтальная кора берёт управление на себя.</p>
+             <p><b>2. Физиологический вздох:</b> два коротких вдоха носом и один длинный выдох ртом за 30 секунд снижают частоту пульса и уровень стресса.</p>`
+    },
+    stoic: {
+      title: 'Урок 3. Стоическая дихотомия контроля',
+      body: `<p>Эпиктет начинал «Энхиридион» с главного правила: <i>«Одни вещи находятся в нашей власти, другие — нет»</i>.</p>
+             <p><b>Упражнение «Лучник»:</b> твоя задача — натянуть тетиву и точно прицелиться (подготовка, дисциплина, честность). Как только стрела выпущена, ветер может сдуть её — и стоик принимает любой исход без внутреннего надлома.</p>`
+    },
+    audit: {
+      title: 'Урок 4. Вечерний анализ дня по Сенеке',
+      body: `<p>Каждый вечер перед сном ответь письменно на 3 вопроса:</p>
+             <p>1. <b>Что я сделал хорошо?</b> (закрепляет здоровый базовый дофамин).<br>
+                2. <b>Где я поддался импульсу или завышенным ожиданиям?</b> (тренирует осознанность без самобичевания).<br>
+                3. <b>Как я поступлю в похожей ситуации завтра?</b> (строит новые нейронные связи).</p>`
+    }
+  };
+
+  const unlockedLessons = JSON.parse(localStorage.getItem('unlocked_lessons') || '{}');
+
+  function calcOverlapPercent() {
+    const dx = redX - greenX;
+    const dy = redY - greenY;
+    const d = Math.hypot(dx, dy);
+    if (d >= 2 * radius) return 0;
+    if (d <= 0.5) return 100;
+    const r = radius;
+    const part1 = 2 * r * r * Math.acos(d / (2 * r));
+    const part2 = 0.5 * d * Math.sqrt(4 * r * r - d * d);
+    const area = part1 - part2;
+    const fullArea = Math.PI * r * r;
+    return Math.round((area / fullArea) * 100);
+  }
+
+  function updateVisuals() {
+    redCircle.setAttribute('cx', redX);
+    redCircle.setAttribute('cy', redY);
+    orangeOverlap.setAttribute('cx', redX);
+    orangeOverlap.setAttribute('cy', redY);
+
+    redLabel1.setAttribute('x', redX + 18);
+    redLabel1.setAttribute('y', redY - 4);
+    redLabel2.setAttribute('x', redX + 18);
+    redLabel2.setAttribute('y', redY + 10);
+
+    const pct = calcOverlapPercent();
+    document.getElementById('scoreVal').textContent = pct + '%';
+    document.getElementById('scoreBar').style.width = pct + '%';
+
+    const bucket = Math.floor(pct / 10);
+    if (bucket !== lastHapticBucket) {
+      lastHapticBucket = bucket;
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.selectionChanged();
+      }
+    }
+
+    const intro = document.getElementById('roadmapIntro');
+    const status = document.getElementById('roadmapStatus');
+
+    if (pct >= 80) {
+      status.textContent = 'Натянуто на ' + pct + '%';
+      intro.textContent = 'Отлично, визуально круги совпали! Но чтобы это не осталось «совой на глобусе», выполни эти шаги в жизни:';
+    } else if (pct >= 40) {
+      status.textContent = 'Сдвиг на ' + pct + '%';
+      intro.textContent = 'Ты уже ближе к центру. Закрепи этот переход конкретными действиями:';
     } else {
-      happinessBar.style.backgroundColor = "#ff8533";
-      happinessValue.style.backgroundColor = "#fff1e6";
-      happinessValue.style.color = "#d45d0e";
-      insightText.style.borderLeftColor = "#ff8533";
-    }
-
-    var endX = 112 + (val / 100) * 203;
-    var endY = 82 + (val / 100) * 13;
-    var ctrlX = 90 + (endX - 90) * 0.5;
-    var ctrlY = 62 - (val / 100) * 10;
-    var lineLen = 4 + (val / 100) * 14;
-
-    var fishingRod = document.getElementById("fishingRod");
-    var fishingLine = document.getElementById("fishingLine");
-    var carrotGroup = document.getElementById("carrotGroup");
-    var mouthPath = document.getElementById("mouthPath");
-
-    fishingRod.setAttribute("d", "M 90 114 Q " + ctrlX + " " + ctrlY + " " + endX + " " + endY);
-    fishingLine.setAttribute("x1", endX);
-    fishingLine.setAttribute("y1", endY);
-    fishingLine.setAttribute("x2", endX);
-    fishingLine.setAttribute("y2", endY + lineLen);
-    carrotGroup.setAttribute("transform", "translate(" + endX + ", " + (endY + lineLen) + ")");
-
-    if (val <= 25) {
-      mouthPath.setAttribute("d", "M 75 81 Q 80 87 85 81");
-      rodStatusText.innerHTML = "Морковка в руках!";
-      insightText.innerHTML = "<strong>Отлично!</strong> Ты укоротил удочку. Цель «" + currentGoal + "» никуда не делась — ты продолжаешь путь, но уже сейчас живёшь счастливо.";
-    } else if (val <= 60) {
-      mouthPath.setAttribute("d", "M 75 83 L 85 83");
-      rodStatusText.innerHTML = "Умеренно (" + val + "%)";
-      insightText.innerHTML = "Уже легче дышать. Ты снизил давление по цели «" + currentGoal + "». Подтяни ещё ближе, чтобы разрешить себе радоваться прямо сейчас.";
-    } else {
-      mouthPath.setAttribute("d", "M 75 85 Q 80 80 85 85");
-      rodStatusText.innerHTML = "Завышена (" + val + "%)";
-      insightText.innerHTML = "Ты сам повесил «" + currentGoal + "» слишком далеко и запретил себе жить счастливо, пока не добежишь. Потяни ползунок влево — укороти удочку.";
+      status.textContent = 'Разрыв велик (' + pct + '%)';
+      intro.textContent = 'Красный круг сильно оттянут ожиданиями. Потяни его к зелёному и разбери шаги ниже:';
     }
   }
 
-  function selectGoal(element, goalText) {
-    var chips = document.querySelectorAll(".chip");
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.remove("active");
-    }
-    element.classList.add("active");
-    currentGoal = goalText;
-    document.getElementById("carrotText").textContent = currentGoal;
-    updateScene();
+  function getSvgCoords(evt) {
+    const pt = svg.createSVGPoint();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+    pt.x = clientX;
+    pt.y = clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
   }
 
-  function addCustomGoal() {
-    var input = document.getElementById("customGoalInput");
-    var text = input.value.trim();
-    if (!text) return;
-
-    var chips = document.querySelectorAll(".chip");
-    for (var i = 0; i < chips.length; i++) {
-      chips[i].classList.remove("active");
+  svg.addEventListener('pointerdown', (e) => {
+    const pos = getSvgCoords(e);
+    const dist = Math.hypot(pos.x - redX, pos.y - redY);
+    if (dist <= radius + 15) {
+      isDragging = true;
+      dragOffsetX = pos.x - redX;
+      dragOffsetY = pos.y - redY;
+      svg.setPointerCapture(e.pointerId);
     }
+  });
 
-    var container = document.getElementById("chipsContainer");
-    var newChip = document.createElement("div");
-    newChip.className = "chip active";
-    newChip.innerHTML = text;
-    newChip.onclick = function() {
-      selectGoal(newChip, text);
-    };
-    container.appendChild(newChip);
+  svg.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const pos = getSvgCoords(e);
+    redX = Math.max(75, Math.min(285, pos.x - dragOffsetX));
+    redY = Math.max(75, Math.min(155, pos.y - dragOffsetY));
+    updateVisuals();
+  });
 
-    currentGoal = text;
-    document.getElementById("carrotText").textContent = currentGoal;
-    input.value = "";
-    updateScene();
+  svg.addEventListener('pointerup', () => {
+    if (isDragging) {
+      isDragging = false;
+      renderRoadmap();
+    }
+  });
+
+  function toggleTag(el) {
+    el.classList.toggle('on');
+    recalcCircleDrift();
+    renderRoadmap();
   }
 
-  function toggleWallet() {
-    var btn = document.getElementById("connectWalletBtn");
-    walletConnected = !walletConnected;
-    if (walletConnected) {
-      btn.innerHTML = "UQ...Demo ✓";
-      btn.classList.add("connected");
-    } else {
-      btn.innerHTML = "Подключить TON";
-      btn.classList.remove("connected");
-    }
+  function addCustomTag() {
+    const input = document.getElementById('customInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const div = document.createElement('div');
+    div.className = 'tag on';
+    div.textContent = val;
+    div.dataset.custom = val;
+    div.onclick = function () { toggleTag(this); };
+    document.getElementById('tagList').appendChild(div);
+    input.value = '';
+    recalcCircleDrift();
+    renderRoadmap();
   }
 
-  function handleLessonClick(id) {
-    if (openedLessons[id]) {
-      var content = document.getElementById("content-lesson-" + id);
-      content.classList.toggle("visible");
+  function recalcCircleDrift() {
+    const activeCount = document.querySelectorAll('.tag.on').length;
+    redX = Math.min(275, 145 + activeCount * 24);
+    redY = 115;
+    updateVisuals();
+  }
+
+  function renderRoadmap() {
+    const container = document.getElementById('roadmapSteps');
+    container.innerHTML = '';
+    const activeTags = Array.from(document.querySelectorAll('.tag.on'));
+
+    if (activeTags.length === 0) {
+      container.innerHTML = `<div class="step-item done" onclick="this.classList.toggle('done')">
+        <div class="check-circle">✓</div>
+        <div class="step-text">
+          <h4>Удерживай фокус в настоящем</h4>
+          <p>Завышенных ожиданий не отмечено. Сделай 3 спокойных выдоха и сосредоточься на текущем действии.</p>
+        </div>
+      </div>`;
       return;
     }
-    pendingLessonId = id;
-    document.getElementById("modalTitle").innerHTML = "Микро-урок №" + id;
-    document.getElementById("modalText").innerHTML = "Перевод 1 TON откроет доступ к практике навсегда. Нажмите кнопку ниже для подтверждения.";
-    document.getElementById("payModal").classList.add("open");
+
+    activeTags.forEach((tag) => {
+      const key = tag.dataset.key;
+      const custom = tag.dataset.custom;
+      const item = key && adviceMap[key] ? adviceMap[key] : {
+        title: `Отпусти ожидание: «${custom}»`,
+        desc: 'Спроси себя: могу ли я на 100% гарантировать этот исход? Если нет — перенеси фокус на качество своих действий сегодня.'
+      };
+
+      const div = document.createElement('div');
+      div.className = 'step-item';
+      div.onclick = function () {
+        this.classList.toggle('done');
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+      };
+      div.innerHTML = `
+        <div class="check-circle">✓</div>
+        <div class="step-text">
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `;
+      container.appendChild(div);
+    });
   }
 
-  function closeModal() {
-    document.getElementById("payModal").classList.remove("open");
-    pendingLessonId = null;
+  function openLesson(id) {
+    const reader = document.getElementById('lessonReader');
+    const data = lessonsData[id];
+    if (!data) return;
+    reader.style.display = 'block';
+    reader.innerHTML = `<h3>${data.title}</h3>${data.body}`;
+    reader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function confirmPayment() {
-    if (!pendingLessonId) return;
-    var id = pendingLessonId;
-    openedLessons[id] = true;
+  function buyLesson(id, stars) {
+    if (unlockedLessons[id]) {
+      openLesson(id);
+      return;
+    }
 
-    var btn = document.getElementById("btn-lesson-" + id);
-    btn.innerHTML = "Открыто ✓";
-    btn.classList.add("opened");
-
-    var content = document.getElementById("content-lesson-" + id);
-    content.classList.add("visible");
-
-    var count = Object.keys(openedLessons).length;
-    document.getElementById("lessonCounter").innerHTML = "Открыто: " + count + " из 5";
-
-    closeModal();
+    // Демо-подтверждение оплаты Telegram Stars до подключения серверного createInvoiceLink
+    const confirmBuy = confirm(`Открыть урок за ${stars} Telegram Stars (демо-режим)?`);
+    if (confirmBuy) {
+      unlockedLessons[id] = true;
+      localStorage.setItem('unlocked_lessons', JSON.stringify(unlockedLessons));
+      refreshLessonButtons();
+      openLesson(id);
+      showToast(`Урок открыт за ${stars} ★`);
+    }
   }
 
-  updateScene();
+  function refreshLessonButtons() {
+    ['neuro', 'stoic', 'audit'].forEach((id) => {
+      if (unlockedLessons[id]) {
+        const btn = document.getElementById('btn-' + id);
+        if (btn) {
+          btn.textContent = 'Читать';
+          btn.classList.add('open');
+        }
+      }
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  refreshLessonButtons();
+  updateVisuals();
+  renderRoadmap();
 </script>
-
 </body>
 </html>
